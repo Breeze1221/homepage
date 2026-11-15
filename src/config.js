@@ -151,10 +151,10 @@ export const siteLinks = [
     url: "https://nav.breezexing.xyz/",
   },
   {
-    name: "图床",
-    desc: "imgbed.breezexing.xyz",
-    icon: "image",
-    url: "https://imgbed.breezexing.xyz/",
+    name: "动态音乐",
+    desc: "folia.breezexing.xyz",
+    icon: "music-note",
+    url: "https://folia.breezexing.xyz/",
   },
   {
     name: "笔记",
@@ -233,6 +233,12 @@ export const siteLinks = [
     desc: "tab.breezexing.xyz",
     icon: "layout-grid",
     url: "https://tab.breezexing.xyz/",
+  },
+  {
+    name: "图床",
+    desc: "imgbed.breezexing.xyz",
+    icon: "image",
+    url: "https://imgbed.breezexing.xyz/",
   },
   // 想加更多站点？照着上面的格式复制一份即可，例如：
   // { name: "导航站", desc: "nav.example.com", icon: "star", url: "https://nav.example.com/" },
