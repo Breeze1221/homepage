@@ -240,6 +240,30 @@ export const siteLinks = [
     icon: "image",
     url: "https://imgbed.breezexing.xyz/",
   },
+  {
+    name: "Web主页",
+    desc: "web.breezexing.xyz",
+    icon: "home",
+    url: "https://web.breezexing.xyz/",
+  },
+  {
+    name: "闪念笔记",
+    desc: "blinko.breezexing.xyz",
+    icon: "sparkles",
+    url: "https://blinko.breezexing.xyz/",
+  },
+  {
+    name: "PDF工具",
+    desc: "pdf.breezexing.xyz",
+    icon: "file-text",
+    url: "https://pdf.breezexing.xyz/",
+  },
+  {
+    name: "文件快递柜",
+    desc: "filecode.breezexing.xyz",
+    icon: "package",
+    url: "https://filecode.breezexing.xyz/",
+  },
   // 想加更多站点？照着上面的格式复制一份即可，例如：
   // { name: "导航站", desc: "nav.example.com", icon: "star", url: "https://nav.example.com/" },
 ];
