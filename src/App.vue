@@ -70,7 +70,7 @@ import SiteLinks from "@/components/SiteLinks.vue";
 import Footer from "@/components/Footer.vue";
 import { currentSiteFont } from "@/fonts";
 import { musicBus } from "@/utils/musicBus";
-import { whenFrostSettled } from "@/utils/frost";
+import { whenFrostSettled, primeFrost } from "@/utils/frost";
 import { inject } from "@vercel/analytics";
 
 // 二级面板（含音乐播放器等全部面板卡片）独立分包：主页首屏不再为「多数访客不会
@@ -145,8 +145,15 @@ onMounted(() => {
   const bgReady = new Promise((res) =>
     window.addEventListener("bg-ready", res, { once: true })
   );
-  const minWait = new Promise((res) => setTimeout(res, 800));
+  // 载入层最短展示时长：这是"观感节拍"，不是性能开销，但它是首屏的固定下限。
+  // 原来 800ms 意味着无论多快都要等满 0.8s 才揭幕；降到 500ms 既保留了载入动画的
+  // 呼吸感，也把这段硬等待砍掉一半。想更慢可以调回 800。
+  const MIN_SHOW_MS = 500;
+  const minWait = new Promise((res) => setTimeout(res, MIN_SHOW_MS));
   const timeout = new Promise((res) => setTimeout(res, 2800));
+  // 字体/布局这两件与壁纸下载无关的准备工作，挂载即开跑（见 frost.js 的 warmup）：
+  // 等揭幕门闩走到时只剩"取像素源 + 烘底版"，首屏少排一段串行链。
+  primeFrost();
   // 揭幕门闩：快照必须在遮罩还完全不透明时就挂好。挂载瞬间卡片边缘会换一条
   // 渲染路径（实时 backdrop-filter 取样 → 60px 出血的烘焙纹理），紧贴边框的
   // 1~6px 亮度会变——揭幕后才挂，就是肉眼可见的「卡片边缘内侧变了一次」。

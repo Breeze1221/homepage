@@ -27,7 +27,7 @@
       class="more-toggle"
       :aria-expanded="expanded"
       aria-controls="more-sites"
-      @click="expanded = true"
+      @click="expand"
     >
       <span>更多网站</span>
       <Icon name="chevron-down" :size="16" />
@@ -40,7 +40,7 @@
       :style="{ gridTemplateColumns: `repeat(${moreCols}, minmax(0, 1fr))` }"
     >
       <a
-        v-for="s in moreLinks"
+        v-for="s in visibleMore"
         :key="s.url"
         :href="s.url"
         target="_blank"
@@ -61,7 +61,7 @@
       class="more-toggle"
       :aria-expanded="expanded"
       aria-controls="more-sites"
-      @click="expanded = false"
+      @click="collapse"
     >
       <span>收起网站</span>
       <Icon name="chevron-down" :size="16" class="rotated" />
@@ -70,14 +70,58 @@
 </template>
 
 <script setup>
-import { computed, ref } from "vue";
+import { computed, ref, onUnmounted } from "vue";
 import { siteLinks } from "@/config";
 import Icon from "@/components/Icon.vue";
+import { refreshFrost } from "@/utils/frost";
 
 const expanded = ref(false);
 // 前六个站点固定显示为两排，后续站点收进下拉区域。
 const primaryLinks = computed(() => siteLinks.slice(0, 6));
 const moreLinks = computed(() => siteLinks.slice(6));
+
+// 展开时 20+ 张新卡一次性进入 DOM，实测那一帧的主线程代价 35~41ms（Vue 建节点 +
+// 22 个图标 + 22 张卡的实时 blur 首绘），也就是点开就掉 2~3 帧，紧接着一滑更明显。
+// 改成分帧上屏：每帧最多 8 张，三帧铺完，单帧代价降到 ~8ms，观感是"刷地铺开"而不是"顿一下"。
+const FILL_CHUNK = 8;
+const moreVisible = ref(0);
+const visibleMore = computed(() => moreLinks.value.slice(0, moreVisible.value));
+let fillRaf = 0;
+
+const stopFill = () => {
+  if (fillRaf) cancelAnimationFrame(fillRaf);
+  fillRaf = 0;
+};
+
+const fill = () => {
+  fillRaf = 0;
+  if (!expanded.value) return;
+  const total = moreLinks.value.length;
+  moreVisible.value = Math.min(total, moreVisible.value + FILL_CHUNK);
+  if (moreVisible.value < total) {
+    fillRaf = requestAnimationFrame(fill);
+  } else {
+    // 铺完立刻补拍快照：不等 1s 周期扫描，避免新卡先以实时模糊呈现
+    refreshFrost();
+  }
+};
+
+// 展开：先上 8 张，其余按帧补；收起：清空 DOM（顺带释放这些卡的快照画布）
+const expand = () => {
+  expanded.value = true;
+  stopFill();
+  moreVisible.value = Math.min(FILL_CHUNK, moreLinks.value.length);
+  if (moreVisible.value < moreLinks.value.length) fillRaf = requestAnimationFrame(fill);
+  else refreshFrost();
+};
+
+const collapse = () => {
+  expanded.value = false;
+  stopFill();
+  moreVisible.value = 0;
+};
+
+onUnmounted(stopFill);
 
 // 列数按当前分组的站点数自适应，避免空白并保持与上方卡片的宽度协调。
 const columnsFor = (links) => {

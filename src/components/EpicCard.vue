@@ -12,7 +12,7 @@
         rel="noopener"
         class="game"
       >
-        <img :src="g.cover" :alt="g.title" loading="lazy" />
+        <img :src="g.cover" :alt="g.title" loading="lazy" decoding="async" />
         <div class="info">
           <p class="title">{{ g.title }}</p>
           <p class="price">

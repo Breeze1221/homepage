@@ -50,6 +50,11 @@ export const siteConfig = {
   //     "https://wp.upx8.com/api.php?category=nature" （10 分类：nature/anime/game/city…）
   //     "https://uapis.cn/api/v1/random/image?category=landscape" （landscape/acg/anime）
   bgApi: "https://imgbed.breezexing.xyz/file/1793338739301_earth.png",
+  // 壁纸是否每次访问都重新拉取：
+  //   false（默认）：请求永远命中同一个 URL，配合服务端 Cache-Control 走浏览器缓存，
+  //                 回访时首屏几乎不花下载时间（固定图请用 false）。
+  //   true：每次加一个随机 query 绕过缓存，随机壁纸 API 用这个（每次换一张）。
+  bgRandom: false,
   // 随机壁纸降级链（仅 bgApi 为远程接口时生效）：主源失败依次重试，全部失败回退极光渐变。
   // 以下均实测存活且 <1s（2026-09）
   bgFallbacks: [
@@ -137,6 +142,8 @@ export const socialLinks = [
 // 网站列表（展示在右侧「网站列表」卡片中）
 // icon 可选：blog / link / image / notebook / qr-code / newspaper / activity / globe / wrench / book-search
 //           toolbox / lightbulb / message-square / analytics / hard-drive / layout-grid
+//           home / sparkles / file-text / package / gamepad
+//           cloud-search / cloud-zap / image-random / music-app / audio-wave / calendar-check
 export const siteLinks = [
   {
     name: "博客",
@@ -175,6 +182,12 @@ export const siteLinks = [
     url: "https://news.breezexing.xyz/",
   },
   {
+    name: "小游戏",
+    desc: "game.breezexing.xyz",
+    icon: "gamepad",
+    url: "https://game.breezexing.xyz/",
+  },
+  {
     name: "站点检测",
     desc: "status.breezexing.xyz",
     icon: "activity",
@@ -197,6 +210,12 @@ export const siteLinks = [
     desc: "novel.breezexing.xyz",
     icon: "book-search",
     url: "https://novel.breezexing.xyz/",
+  },
+  {
+    name: "网盘搜索",
+    desc: "pansou.breezexing.xyz",
+    icon: "cloud-search",
+    url: "https://pansou.breezexing.xyz/",
   },
   {
     name: "工具宝箱",
@@ -235,10 +254,40 @@ export const siteLinks = [
     url: "https://tab.breezexing.xyz/",
   },
   {
+    name: "签到控制台",
+    desc: "qiandao.breezexing.xyz",
+    icon: "calendar-check",
+    url: "https://qiandao.breezexing.xyz/",
+  },
+  {
     name: "图床",
     desc: "imgbed.breezexing.xyz",
     icon: "image",
     url: "https://imgbed.breezexing.xyz/",
+  },
+  {
+    name: "随机图 API",
+    desc: "imgapi.breezexing.xyz",
+    icon: "image-random",
+    url: "https://imgapi.breezexing.xyz/",
+  },
+  {
+    name: "酷狗音乐 API",
+    desc: "kgmusic.breezexing.xyz",
+    icon: "music-app",
+    url: "https://kgmusic.breezexing.xyz/",
+  },
+  {
+    name: "网易云音乐 API",
+    desc: "musicapi.breezexing.xyz",
+    icon: "audio-wave",
+    url: "https://musicapi.breezexing.xyz/",
+  },
+  {
+    name: "CDN 加速",
+    desc: "cdn.breezexing.xyz",
+    icon: "cloud-zap",
+    url: "https://cdn.breezexing.xyz/",
   },
   {
     name: "Web主页",

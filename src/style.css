@@ -198,10 +198,35 @@ body.frost-desktop .glass {
   will-change: transform;
 }
 
-/* 快照画布：底版的一块拷贝。铺到边框盒，圆角随卡片（+1px 补齐边框那一圈） */
+/* 「更多网站」里那 20+ 张卡是收起的，不参与揭幕那一次渲染路径切换，
+   不需要常驻图层提升——展开后它们各自占一个合成层，是滚动时最没必要的显存/合成开销。
+   关掉提层（=不再常驻 GPU 纹理），配合下面的 content-visibility 按需渲染。 */
+body.frost-desktop .more-grid > .site-card,
+body.frost-desktop .more-grid > .site-card.frost-ready {
+  will-change: auto;
+}
+
+/* 离屏的站点卡直接跳过绘制与子树布局，滚到跟前才渲染。
+   高度固定 72px，用 contain-intrinsic-size 占位，避免跳过渲染时滚动条长度跳变。
+   可见时会自动解除 paint containment，frost 那张 overflow:visible 的画布不受影响。 */
+.more-grid > .site-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+
+/* 快照画布：底版的一块拷贝。铺到边框盒，圆角随卡片（+1px 补齐边框那一圈）
+   ⚠️width/height 必须显式写：canvas 是**替换元素**，absolute 定位下 left+right 同时
+   指定也压不过内在尺寸——width:auto 会取 canvas.width 属性值（卡片半分辨率像素数），
+   于是画布只铺满卡片左上角一小块，其余区域撤掉 backdrop-filter 后透出清晰原图，
+   两者交界就是一道硬边（表现为卡片上"叠着另一个框"）。
+   这里用 left/top + 百分比把画布真正拉到边框盒大小。 */
 .frost-canvas {
   position: absolute;
-  inset: -1px;
+  left: -1px;
+  top: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  max-width: none;
   z-index: -2;
   border-radius: calc(var(--radius) + 1px);
   pointer-events: none;

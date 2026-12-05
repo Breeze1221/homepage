@@ -13,6 +13,9 @@
       class="custom"
       :class="{ snap: bgSnap }"
       alt=""
+      decoding="async"
+      fetchpriority="high"
+      draggable="false"
       @error="onBgError"
     />
     <div v-if="custom" class="dim" :class="{ snap: bgSnap }"></div>
@@ -178,7 +181,11 @@ onMounted(() => {
     const img = new Image();
     // 探针 URL 只生成一次：探测（img.src）与展示（bgSrcRef / wallpaperUrl / --bg-src）
     // 用同一个 URL，展示 <img> 直接命中探针请求的浏览器缓存，壁纸整个会话只下载一次。
-    const probeUrl = url + (url.includes("?") ? "&" : "?") + "r=" + Math.random().toString(36).slice(2, 6);
+    // 只有配置 bgRandom 时才加随机参数（随机壁纸 API 用）；固定图片不加，
+    // 否则每次访问都是新 URL，一个月缓存形同虚设，回访仍要重下一整张图。
+    const probeUrl = siteConfig.bgRandom
+      ? url + (url.includes("?") ? "&" : "?") + "r=" + Math.random().toString(36).slice(2, 6)
+      : url;
     // 挂起兜底：源既不响应也不报错时 8s 判失败换下一个源（否则背景永远停在极光）
     let settled = false;
     const advance = () => {
