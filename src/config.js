@@ -43,13 +43,19 @@ export const siteConfig = {
   // 背景（可选）：留空 = 默认动态极光渐变。两种用法：
   //  1. 静态图：把图片放到 public/images/background.jpg 即自动生效，无需配置
   //  2. 随机壁纸 API：填接口地址，每次打开页面随机换一张，主源失败自动走 bgFallbacks
+  //
+  // 当前用的是本地静态图 public/images/earth.webp（源图 3840×2160 PNG，5.2MB；
+  // 压到 2560 宽 WebP 350KB）。放本地而不是远程图床：省掉一次跨域 DNS/TLS，
+  // 部署时随产物一起发布，也不再受图床可用性影响。
   // 实测可用（2026-09，国内边缘节点，webp 小图，响应均 <0.8s）：
   //     "https://t.alcy.cc/fj"             （风景横版）
   //     "https://t.alcy.cc/ycy"            （二次元自适应，自动区分横竖屏）
   //     "https://t.alcy.cc/pc"             （桌面横版）/ "mp" 手机竖版 / "ys" 原神
   //     "https://wp.upx8.com/api.php?category=nature" （10 分类：nature/anime/game/city…）
   //     "https://uapis.cn/api/v1/random/image?category=landscape" （landscape/acg/anime）
-  bgApi: "https://imgbed.breezexing.xyz/file/1793338739301_earth.png",
+  // ⚠️import.meta.env 在 vite.config.js（Node 侧）里 undefined——这个文件同时被
+  // 构建配置和服务端逻辑 import，所以必须写可选链兜底，不能裸取 env.BASE_URL
+  bgApi: `${import.meta.env?.BASE_URL ?? "/"}images/earth.webp`,
   // 壁纸是否每次访问都重新拉取：
   //   false（默认）：请求永远命中同一个 URL，配合服务端 Cache-Control 走浏览器缓存，
   //                 回访时首屏几乎不花下载时间（固定图请用 false）。
@@ -143,7 +149,7 @@ export const socialLinks = [
 // icon 可选：blog / link / image / notebook / qr-code / newspaper / activity / globe / wrench / book-search
 //           toolbox / lightbulb / message-square / analytics / hard-drive / layout-grid
 //           home / sparkles / file-text / package / gamepad
-//           cloud-search / cloud-zap / image-random / music-app / audio-wave / calendar-check
+//           cloud-search / image-random / calendar-check
 export const siteLinks = [
   {
     name: "博客",
@@ -270,24 +276,6 @@ export const siteLinks = [
     desc: "imgapi.breezexing.xyz",
     icon: "image-random",
     url: "https://imgapi.breezexing.xyz/",
-  },
-  {
-    name: "酷狗音乐 API",
-    desc: "kgmusic.breezexing.xyz",
-    icon: "music-app",
-    url: "https://kgmusic.breezexing.xyz/",
-  },
-  {
-    name: "网易云音乐 API",
-    desc: "musicapi.breezexing.xyz",
-    icon: "audio-wave",
-    url: "https://musicapi.breezexing.xyz/",
-  },
-  {
-    name: "CDN 加速",
-    desc: "cdn.breezexing.xyz",
-    icon: "cloud-zap",
-    url: "https://cdn.breezexing.xyz/",
   },
   {
     name: "Web主页",

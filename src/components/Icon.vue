@@ -68,22 +68,13 @@ const icons = Object.assign(Object.create(null), {
   package:
     '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
   newspaper: '<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M4 8H2v10a2 2 0 0 0 2 2"/>',
-  // 以下为网站列表新增站点设计：网盘搜索 / CDN 加速 / 随机图 API / 酷狗音乐 / 音乐接口 / 签到控制台 / 主站
+  // 以下为网站列表新增站点设计：网盘搜索 / 随机图 API / 签到控制台
   // 网盘搜索：一朵云 + 放大镜（云盘内容检索）
   'cloud-search':
     '<path d="M6 13.5h9.5a3.5 3.5 0 0 0 0-7 5.5 5.5 0 0 0-10.4 1.2A3 3 0 0 0 6 13.5Z"/><circle cx="18" cy="17" r="3.4"/><path d="m20.4 19.4 1.9 1.9"/>',
-  // CDN 加速：云 + 闪电（边缘节点分发提速）
-  'cloud-zap':
-    '<path d="M6 13.5h9.5a3.5 3.5 0 0 0 0-7 5.5 5.5 0 0 0-10.4 1.2A3 3 0 0 0 6 13.5Z"/><path d="m11.4 5.9-2.1 3.3h2.7l-1.3 3.3"/>',
   // 随机图 API：图片框 + 右上角四角星（每次请求返回随机图）
   'image-random':
     '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 18-4.5-4.5L6 21"/><path d="M17 4.9l.85 1.6 1.6.85-1.6.85-.85 1.6-.85-1.6-1.6-.85 1.6-.85Z"/>',
-  // 酷狗音乐：圆角应用块 + 双联音符（与单音符的「动态音乐」区分）
-  'music-app':
-    '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10.5 15.5v-7l4.5-1v7"/><circle cx="9" cy="15.5" r="1.4"/><circle cx="13.5" cy="14.5" r="1.4"/>',
-  // 音乐 API：均衡器音柱（音频接口）
-  'audio-wave':
-    '<path d="M4 10v4"/><path d="M8 7v10"/><path d="M12 4v16"/><path d="M16 8v8"/><path d="M20 11v2"/>',
   // 签到控制台：日历 + 对勾
   'calendar-check':
     '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="m9 15.5 2 2 4-4"/>',
